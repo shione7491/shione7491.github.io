@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" fill="none">
+  <title>越過浪花的錦鯉</title>
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#e96039"/><stop offset="1" stop-color="#ffc38c"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#729d95"/><stop offset="1" stop-color="#d7dfcb"/>
+    </linearGradient>
+    <linearGradient id="ink" x2="0" y2="1">
+      <stop stop-color="#174949"/><stop offset="1" stop-color="#4f8780"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fff8df"/><stop offset=".62" stop-color="#fdf3da"/><stop offset="1" stop-color="#8ab4a4"/>
+    </linearGradient>
+    <pattern id="scales" width="21" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-22) skewX(-13)">
+      <path d="M0 0Q0 11 10.5 11Q21 11 21 0M-10.5 11Q-10.5 22 0 22T10.5 11Q10.5 22 21 22T31.5 11" stroke="#573e30" stroke-width="1" opacity=".4"/>
+    </pattern>
+    <pattern id="etch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V6" stroke="#163b3a" opacity=".32" stroke-width="1.6"/>
+    </pattern>
+    <filter id="print" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency=".38" numOctaves="3" seed="31" result="paper"/>
+      <feColorMatrix in="paper" values=".65 0 0 0 .16  0 .65 0 0 .16  0 0 .65 0 .16  0 0 0 .52 0" result="grain"/>
+      <feComposite in="grain" in2="SourceGraphic" operator="in" result="surface"/>
+      <feBlend mode="soft-light" in="SourceGraphic" in2="surface"/>
+    </filter>
+    <path id="pine" d="M0 0l-1-19-13 1 9-8-7 1 8-8-5 1 7-9-4 1 6-15 5 15-3-1 6 9-5-1 8 8-6-1 9 9-13-2L1 0Z"/>
+    <g id="forest">
+      <use href="#pine" transform="translate(1 5) scale(.7)"/>
+      <use href="#pine" transform="translate(14 0)"/>
+      <use href="#pine" transform="translate(23 4) scale(.5)"/>
+      <use href="#pine" transform="translate(34 2) scale(.84)"/>
+      <use href="#pine" transform="translate(47 5) scale(.68)"/>
+    </g>
+    <path id="body" d="M161 320C216 259 227 169 323 123 370 100 422 97 460 111Q473 116 464 124Q471 131 451 145C424 164 400 193 354 208 280 232 246 293 167 331Z"/>
+    <clipPath id="fish"><use href="#body"/></clipPath>
+    <path id="swell" d="M30 373Q94 355 166 383T327 391Q404 368 465 378T587 380Q638 369 674 382"/>
+    <g id="ripples" stroke="#42827b" stroke-width="1.6">
+      <use href="#swell"/><use href="#swell" y="5"/><use href="#swell" y="10"/><use href="#swell" y="15"/>
+    </g>
+  </defs>
+  <g filter="url(#print)">
+    <circle cx="462" cy="157" r="131" fill="url(#sun)"/>
+    <g stroke="#faf7ee" stroke-linecap="round">
+      <path d="M293 85H380M365 75H314M530 100H615M541 91H570M482 208H614" stroke-width="5"/>
+      <path d="M319 91H351M531 107H600M365 68H305M519 107H525M548 115H626" stroke-width="2"/>
+    </g>
+    <g stroke="#8aaea0" stroke-linecap="round" stroke-width="2">
+      <path d="M81 169H224Q241 169 241 160T225 151H186Q173 151 173 143T187 135H250M154 160H214M117 179H173M129 160H143M232 125H272M579 135H635M594 145H668"/>
+    </g>
+    <path d="M45 319L128 254 146 261 195 215 232 244 314 264 350 234 386 241 480 163 511 194 525 189 595 250 623 245 693 322Z" fill="#c8d9cb"/>
+    <path d="M370 255L480 163 468 192 449 207 447 221 434 226 407 269ZM488 201L525 189 519 218 509 231 509 264 467 270Z" fill="#9cbeae"/>
+    <path d="M420 212L480 163 510 193 488 182 492 195 479 182 470 202 469 185 451 203 458 191Z" fill="#fff4dc"/>
+    <path d="M40 330L101 284 163 315 212 251 297 305 396 258 421 268 494 219 528 241 585 181 676 266 695 328Z" fill="url(#mist)"/>
+    <path d="M449 276L493 222 528 241 585 181 558 238 538 254 533 266 550 257 594 197 625 232 612 228 625 266Z" fill="url(#etch)"/>
+    <path d="M14 346Q88 268 159 291T293 328Q376 325 440 294L525 274 575 255 606 257 659 221 708 340Z" fill="#56877e"/>
+    <g stroke="#f9f6e9" stroke-linecap="round">
+      <path d="M349 282H510M431 272H565M383 293H460M539 282H584M149 296H50" stroke-width="5"/>
+      <path d="M386 275H485M552 268H616M340 287H539M28 308H120" stroke-width="2"/>
+    </g>
+    <g fill="url(#ink)">
+      <use href="#forest" transform="translate(500 331) scale(.69)"/>
+      <use href="#forest" transform="translate(536 326) scale(1)"/>
+      <use href="#forest" transform="translate(584 316) scale(1.35)"/>
+      <use href="#forest" transform="translate(606 313) scale(1.64)"/>
+      <path d="M389 348Q524 322 579 306L651 282 688 308 694 331Q568 345 389 348Z"/>
+    </g>
+    <path d="M7 343L63 329 76 305 159 336 236 353 522 339 594 318 627 324 685 300 710 346 638 364 276 392Z" fill="#143f41"/>
+    <g fill="#184744">
+      <use href="#forest" transform="translate(46 339) scale(1.02)"/>
+      <use href="#forest" transform="translate(87 353) scale(1.6)"/>
+      <use href="#forest" transform="translate(626 341) scale(1.1)"/>
+    </g>
+    <path d="M1 347L278 353 121 358 290 375 669 365 490 361 718 347 464 352 612 340 318 346Z" fill="#faf7ee"/>
+    <path d="M18 354H122M23 360H70M598 353H690M652 359H701M536 332H633M555 326H596M61 335H129" stroke="#75a79a" stroke-width="2"/>
+    <g stroke="#153c40" stroke-width="3" stroke-linecap="round">
+      <path d="M141 103Q152 102 159 111Q161 100 177 95M208 70Q220 71 227 79Q232 66 246 65M176 62Q183 62 187 67Q192 60 199 60"/>
+    </g>
+    <!-- 由尾鰭往前疊色，保留腹部的紙色。 -->
+    <g stroke="#153c40" stroke-width="3" stroke-linejoin="round">
+      <path d="M183 313C139 352 114 251 47 253Q82 261 89 298T139 339Q104 341 82 363C141 337 149 380 202 304Z" fill="url(#ink)"/>
+      <path d="M221 244C265 155 205 168 310 110Q299 131 360 112Z" fill="#cc4d2d"/>
+      <path d="M254 240Q201 235 174 190Q216 191 290 206Z" fill="#326c64"/>
+      <path d="M265 260Q249 307 196 321L232 275" fill="#d2542e"/>
+    </g>
+    <g stroke="#faebce" stroke-width="1.7">
+      <path d="M166 329Q125 350 87 272M157 329Q127 335 100 291M161 337Q156 347 115 348M216 306L248 277M211 215L245 223M192 202L249 214M243 194L266 148M250 182L280 135M263 168L293 125"/>
+    </g>
+    <use href="#body" fill="url(#belly)"/>
+    <g clip-path="url(#fish)">
+      <path d="M143 326Q204 281 206 276L226 280 217 293 214 309 167 340ZM202 255Q242 227 245 254L263 244 268 220 290 207 282 195Q307 176 290 159L285 145 235 180ZM286 143L322 161Q348 139 366 152L382 137 378 117 411 99 291 100Z" fill="#db4c2d"/>
+      <path d="M251 177Q265 158 296 157L307 166 286 170 264 186ZM297 205Q326 199 332 180L347 188 343 211 306 227ZM225 267Q236 253 248 263L237 277ZM363 134L381 127 386 140 370 145Z" fill="#133f3f"/>
+      <path d="M385 105Q377 124 413 131Q435 121 458 124L472 106 414 88Z" fill="#e55b32"/>
+      <path d="M132 331L228 144 380 91Q365 166 412 202L335 249 226 318Z" fill="url(#scales)"/>
+      <path d="M180 311Q245 213 284 190T373 128" stroke="#fff3da" stroke-width="3" opacity=".65"/>
+    </g>
+    <use href="#body" stroke="#153c40" stroke-width="3.4"/>
+    <path d="M385 137Q376 172 408 165M391 145Q385 162 407 161M444 131Q448 126 464 124Q496 119 503 143M453 133Q481 134 484 157" stroke="#153c40" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="424" cy="136" r="8.6" fill="#153c40" stroke="#c69552" stroke-width="3"/>
+    <circle cx="426" cy="133" r="3" fill="#fff9e8"/>
+    <path d="M379 180C368 167 337 185 329 218Q324 239 294 252Q361 257 379 180Z" fill="url(#ink)" stroke="#163e3e" stroke-width="3"/>
+    <path d="M362 187Q364 209 326 240M354 190Q348 215 330 229M370 184Q365 220 337 239" stroke="#ebebce" stroke-width="1.8"/>
+    <!-- 水面用分層留白區分浪花與波紋。 -->
+    <path d="M15 370Q97 357 142 369Q218 392 282 349Q330 316 355 329Q331 335 326 350Q383 337 420 366Q515 395 609 367L694 367Q592 408 446 391Q324 445 204 397Q108 362 15 370Z" fill="#7cb2a1"/>
+    <path d="M40 373Q112 351 178 381Q183 358 143 350Q175 338 199 361Q225 308 287 309Q247 321 244 353Q263 334 326 330Q284 340 290 364Q358 330 397 366Q409 378 489 384Q370 378 329 398T157 390Z" fill="#15474a"/>
+    <path d="M134 362Q169 356 186 372L168 357 196 370Q246 311 297 305Q251 314 245 341L284 323Q249 344 242 368L229 357 210 377Q237 373 274 361L251 379Q317 337 365 359Q338 357 319 374Q350 364 376 375Q296 368 250 402L171 390Z" fill="#fcf6e3"/>
+    <path d="M247 397Q321 369 386 379T502 390Q581 400 689 369Q625 397 518 402T382 399Q314 397 249 412Z" fill="#2c6a66"/>
+    <use href="#ripples" transform="translate(0 15)"/>
+    <path d="M96 408Q140 411 211 431T358 429M232 442Q288 456 351 436T465 422M480 422Q531 433 582 420M398 432L447 431M101 423L157 431" stroke="#94b9a8" stroke-width="2"/>
+    <g fill="#2b6d68">
+      <path d="M207 337Q204 290 226 302Q237 310 207 337ZM256 323Q279 281 293 293Q302 302 256 323ZM309 331Q335 289 350 305Q354 317 309 331ZM387 361Q425 321 436 341Q438 351 387 361ZM108 217Q81 181 96 180T108 217Z"/>
+      <circle cx="304" cy="276" r="5"/><circle cx="366" cy="293" r="4"/><circle cx="181" cy="260" r="5"/><circle cx="160" cy="246" r="3"/><circle cx="129" cy="217" r="5"/><circle cx="73" cy="227" r="3"/><circle cx="451" cy="316" r="4"/>
+    </g>
+    <g fill="#fbf3de">
+      <circle cx="188" cy="342" r="5"/><circle cx="201" cy="326" r="3"/><circle cx="219" cy="348" r="4"/><circle cx="355" cy="336" r="7"/><circle cx="374" cy="323" r="4"/><circle cx="391" cy="334" r="3"/><circle cx="276" cy="348" r="3"/>
+    </g>
+  </g>
+</svg>

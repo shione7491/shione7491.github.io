@@ -1,0 +1,602 @@
+/* Fishco 官網共用樣式
+ * 範圍：全域重置、頁首頁尾、內頁（.content）與活魚紙產品頁（.hero／.scene）。
+ * 只用系統字型與內嵌 data URI，不載入外部字型、腳本或圖片。
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #153c40;
+  --ink-deep: #0e2b2e;
+  --ink-mute: rgba(21, 60, 64, .72);
+  --line: rgba(21, 60, 64, .14);
+  --coral: #c7492e;
+  --paper: #faf7ee;
+  --serif: "Songti TC", "Songti SC", "Source Han Serif TC", "Noto Serif CJK TC", Georgia, "Times New Roman", serif;
+  --sans: "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23grain)' opacity='.053'/%3E%3C/svg%3E");
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: clamp(14px, .86rem + .32vw, 18px);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--coral);
+  text-underline-offset: .22em;
+}
+
+::selection {
+  background: rgba(199, 73, 46, .18);
+}
+
+/* 版面容器 */
+
+.wrap {
+  width: 88.8%;
+  max-width: 1160px;
+  margin-inline: auto;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .94em 1.45em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: .84em;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pill:hover {
+  background: var(--ink-deep);
+  color: var(--paper);
+}
+
+.eyebrow {
+  margin: 0 0 .9em;
+  color: var(--coral);
+  font-size: .76em;
+  font-weight: 700;
+  letter-spacing: .2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.notice {
+  margin: 1.8em 0;
+  padding: 1.1em 1.3em;
+  border-left: 3px solid var(--coral);
+  border-radius: 0 10px 10px 0;
+  background: rgba(199, 73, 46, .055);
+  font-size: .94em;
+  line-height: 1.85;
+}
+
+.notice > :last-child {
+  margin-bottom: 0;
+}
+
+/* 頁首 */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4em;
+  min-height: 5.9em;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .24em;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.05em;
+  font-weight: 700;
+  letter-spacing: -.055em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand img {
+  display: block;
+  width: 1.65em;
+  height: 1.35em;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: 2.1em;
+}
+
+.site-header nav a {
+  position: relative;
+  padding-block: .5em;
+  color: var(--ink);
+  font-size: .92em;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+
+.site-header nav a:hover {
+  color: var(--coral);
+}
+
+.site-header nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--coral);
+}
+
+/* 頁尾 */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em 1.4em;
+  padding-block: 2.4em;
+  border-top: 1px solid var(--line);
+  font-size: .88em;
+}
+
+.site-footer span {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: .01em;
+}
+
+.site-footer div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4em;
+}
+
+.site-footer a {
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  border-bottom-color: var(--coral);
+  color: var(--coral);
+}
+
+/* 內頁（關於、支援、隱私、授權） */
+
+.content {
+  max-width: 46rem;
+  padding-block: clamp(2.4em, 5vw, 4em) clamp(2.6em, 5vw, 4em);
+}
+
+.content h1 {
+  margin: 0 0 .5em;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.6vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.24;
+}
+
+.content h2 {
+  margin: 2.4em 0 .8em;
+  font-family: var(--serif);
+  font-size: clamp(1.28rem, 2.4vw, 1.58rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.content h3 {
+  margin: 1.9em 0 .6em;
+  font-size: 1.04em;
+  line-height: 1.5;
+}
+
+.content p,
+.content li {
+  line-height: 1.85;
+}
+
+.content p {
+  margin: 0 0 1.1em;
+}
+
+.content ul,
+.content ol {
+  margin: 0 0 1.2em;
+  padding-inline-start: 1.4em;
+}
+
+.content li {
+  margin-bottom: .45em;
+}
+
+.content article > :last-child {
+  margin-bottom: 0;
+}
+
+/* 內文元件 */
+
+details {
+  border-bottom: 1px solid var(--line);
+}
+
+details summary {
+  padding-block: 1.05em;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+details summary::marker {
+  color: var(--coral);
+}
+
+details[open] summary {
+  color: var(--coral);
+}
+
+details > :not(summary) {
+  font-size: .95em;
+  line-height: 1.85;
+}
+
+details > :last-child {
+  margin-bottom: 1.2em;
+}
+
+pre {
+  margin: 0 0 1.4em;
+  padding: 1.15em 1.25em;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(21, 60, 64, .045);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .8em;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 活魚紙產品頁 */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .9fr);
+  gap: clamp(1.6em, 4vw, 3.4em);
+  align-items: center;
+  padding-block: clamp(2.2em, 4.6vw, 4.2em);
+}
+
+.hero h1 {
+  margin: 0 0 .35em;
+  font-family: var(--serif);
+  font-size: clamp(2.3rem, 5.6vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.15;
+}
+
+.hero h1 span {
+  display: block;
+  margin-top: .35em;
+  color: var(--ink-mute);
+  font-family: var(--sans);
+  font-size: .3em;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.hero-lead {
+  max-width: 26em;
+  margin: 0 0 1.5em;
+  font-size: 1.02em;
+  line-height: 1.9;
+}
+
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8em 1.2em;
+  margin: 0 0 1.3em;
+}
+
+.hero-note {
+  color: var(--ink-mute);
+  font-size: .86em;
+}
+
+.hero-fineprint {
+  margin: 0;
+  color: var(--ink-mute);
+  font-size: .82em;
+  line-height: 1.8;
+}
+
+.hero-shot {
+  width: 100%;
+  max-width: 21em;
+  margin: 0 auto;
+}
+
+.hero-shot img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 48px -26px rgba(14, 43, 46, .5);
+}
+
+.hero-shot figcaption {
+  margin-top: .9em;
+  color: var(--ink-mute);
+  font-size: .78em;
+  letter-spacing: .04em;
+  text-align: center;
+}
+
+.section {
+  padding-block: clamp(2.2em, 4.2vw, 3.4em);
+  border-top: 1px solid var(--line);
+}
+
+.section h2 {
+  margin: .1em 0 .65em;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.section-lead {
+  max-width: 34em;
+  margin: 0 0 1.6em;
+  color: rgba(21, 60, 64, .82);
+  font-size: .95em;
+  line-height: 1.9;
+}
+
+.section p,
+.section li {
+  line-height: 1.85;
+}
+
+.section ul,
+.section ol {
+  margin: 0 0 1.2em;
+  padding-inline-start: 1.4em;
+}
+
+.section li {
+  margin-bottom: .45em;
+}
+
+.scene-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.6em, 3vw, 2.6em);
+  margin-top: 2.2em;
+}
+
+.scene figure {
+  margin: 0 0 1em;
+}
+
+.scene img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 530 / 900;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(21, 60, 64, .07);
+}
+
+.scene h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.16em;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.scene h3 span {
+  display: block;
+  margin-top: .3em;
+  color: var(--ink-mute);
+  font-family: var(--sans);
+  font-size: .62em;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.scene p {
+  margin: .75em 0 0;
+  color: rgba(21, 60, 64, .82);
+  font-size: .92em;
+  line-height: 1.85;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.4em, 2.6vw, 2.2em);
+  margin-top: 2em;
+}
+
+.fact {
+  padding-top: 1em;
+  border-top: 2px solid var(--ink);
+}
+
+.fact h3 {
+  margin: 0 0 .5em;
+  font-size: 1.02em;
+  letter-spacing: .01em;
+  line-height: 1.5;
+}
+
+.fact p {
+  margin: 0;
+  color: rgba(21, 60, 64, .82);
+  font-size: .92em;
+  line-height: 1.85;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2em;
+  margin-top: 1.4em;
+  padding: clamp(1.3em, 2.6vw, 1.9em);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .5);
+}
+
+.contact p {
+  margin: 0;
+  font-size: .92em;
+  line-height: 1.8;
+}
+
+/* 窄螢幕 */
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-shot {
+    order: -1;
+    max-width: 16em;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+
+  .scene-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    gap: .8em;
+    min-height: 4.8em;
+  }
+
+  .brand {
+    font-size: 1.6em;
+  }
+
+  .site-header nav {
+    gap: 1.05em;
+  }
+
+  .site-header nav a {
+    font-size: .84em;
+    letter-spacing: .02em;
+  }
+
+  .content {
+    max-width: none;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .7em;
+  }
+}
+
+@media (max-width: 520px) {
+  .scene-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand {
+    font-size: 1.4em;
+  }
+
+  .site-header nav {
+    gap: .8em;
+  }
+
+  .site-header nav a {
+    font-size: .8em;
+  }
+
+  .pill {
+    padding: .9em 1.2em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
